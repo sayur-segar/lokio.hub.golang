@@ -1,0 +1,56 @@
+package repository
+
+import (
+    "context"
+    "database/sql"
+
+    sqldb "api.lokio.dev/internal/db"
+)
+
+// <%= pascalCase(name) %>Repository provides database operations for <%= pascalCase(name) %> using sqlc.
+type <%= pascalCase(name) %>Repository struct {
+    queries *sqldb.Queries
+}
+
+func New<%= pascalCase(name) %>Repository(dbConn *sql.DB) *<%= pascalCase(name) %>Repository {
+    return &<%= pascalCase(name) %>Repository{
+        queries: sqldb.New(dbConn),
+    }
+}
+
+// FindByID retrieves a <%= name %> by ID.
+func (r *<%= pascalCase(name) %>Repository) FindByID(ctx context.Context, id string) (*sqldb.<%= pascalCase(name) %>, error) {
+    item, err := r.queries.Get<%= pascalCase(name) %>ByID(ctx, id)
+    if err != nil {
+        return nil, err
+    }
+    return &item, nil
+}
+
+// FindAll returns all <%= name %>s.
+func (r *<%= pascalCase(name) %>Repository) FindAll(ctx context.Context) ([]sqldb.<%= pascalCase(name) %>, error) {
+    return r.queries.List<%= pascalCase(name) %>s(ctx)
+}
+
+// Create creates a new <%= name %>.
+func (r *<%= pascalCase(name) %>Repository) Create(ctx context.Context, params sqldb.Create<%= pascalCase(name) %>Params) (*sqldb.<%= pascalCase(name) %>, error) {
+    item, err := r.queries.Create<%= pascalCase(name) %>(ctx, params)
+    if err != nil {
+        return nil, err
+    }
+    return &item, nil
+}
+
+// Update updates a <%= name %>.
+func (r *<%= pascalCase(name) %>Repository) Update(ctx context.Context, params sqldb.Update<%= pascalCase(name) %>Params) (*sqldb.<%= pascalCase(name) %>, error) {
+    item, err := r.queries.Update<%= pascalCase(name) %>(ctx, params)
+    if err != nil {
+        return nil, err
+    }
+    return &item, nil
+}
+
+// Delete deletes a <%= name %> by ID.
+func (r *<%= pascalCase(name) %>Repository) Delete(ctx context.Context, id string) error {
+    return r.queries.Delete<%= pascalCase(name) %>(ctx, id)
+}

@@ -1,0 +1,53 @@
+package service
+
+import (
+    "context"
+    "testing"
+
+    "github.com/stretchr/testify/assert"
+    "github.com/stretchr/testify/require"
+)
+
+// TODO: Buat interface repository agar bisa di-mock.
+// type <%= pascalCase(name) %>RepositoryInterface interface {
+//     FindAll(ctx context.Context) ([]sqldb.<%= pascalCase(name) %>, error)
+//     FindByID(ctx context.Context, id string) (*sqldb.<%= pascalCase(name) %>, error)
+//     Create(ctx context.Context, params sqldb.Create<%= pascalCase(name) %>Params) (*sqldb.<%= pascalCase(name) %>, error)
+// }
+
+func Test<%= pascalCase(name) %>Service_FindAll(t *testing.T) {
+    t.Run("should return empty list when no data", func(t *testing.T) {
+        ctx := context.Background()
+        _ = ctx
+
+        // TODO: setup mock repo dan service
+        // repo := &mock<%= pascalCase(name) %>Repository{}
+        // svc := New<%= pascalCase(name) %>Service(repo)
+        // items, err := svc.FindAll(ctx)
+
+        // require.NoError(t, err)
+        // assert.Empty(t, items)
+
+        require.NotNil(t, ctx)
+        assert.True(t, true)
+    })
+}
+
+func Test<%= pascalCase(name) %>Service_Create(t *testing.T) {
+    t.Run("should create successfully", func(t *testing.T) {
+        ctx := context.Background()
+        _ = ctx
+
+        // TODO: setup mock repo dan service
+        // repo := &mock<%= pascalCase(name) %>Repository{}
+        // svc := New<%= pascalCase(name) %>Service(repo)
+        // request := dto.<%= pascalCase(name) %>CreateRequest{...}
+        // result, err := svc.Create(ctx, "user-id", request)
+
+        // require.NoError(t, err)
+        // assert.NotEmpty(t, result.ID)
+
+        require.NotNil(t, ctx)
+        assert.True(t, true)
+    })
+}

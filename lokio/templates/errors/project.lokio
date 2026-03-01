@@ -1,0 +1,12 @@
+<% /* Helper: kebabCase */ %>
+<% function kebabCase(s) { return s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/[\s_]+/g, '-').toLowerCase(); } %>
+package errors
+
+import "errors"
+
+// Domain errors for <%= pascalCase(name) %>.
+var (
+    Err<%= pascalCase(name) %>NotFound  = errors.New("<%= kebabCase(name) %> not found")
+    Err<%= pascalCase(name) %>Forbidden = errors.New("forbidden to access this <%= kebabCase(name) %>")
+    // TODO: tambahkan error lain sesuai kebutuhan
+)

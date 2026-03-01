@@ -1,0 +1,24 @@
+<% /* Helper: kebabCase */ %>
+<% function kebabCase(s) { return s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/[\s_]+/g, '-').toLowerCase(); } %>
+package sub
+
+import (
+    "api.lokio.dev/internal/handler"
+    "api.lokio.dev/pkg/middleware"
+
+    "github.com/gofiber/fiber/v2"
+)
+
+// Register<%= pascalCase(name) %>Routes registers routes for <%= pascalCase(name) %>.
+func Register<%= pascalCase(name) %>Routes(
+    api fiber.Router,
+    h *handler.<%= pascalCase(name) %>Handler,
+) {
+    group := api.Group("/<%= kebabCase(name) %>s", middleware.Auth())
+
+    group.Post("/list", h.FindAll)
+    group.Post("/create", h.Create)
+    // group.Post("/detail", h.Detail)
+    // group.Put("/update", h.Update)
+    // group.Delete("/delete", h.Delete)
+}

@@ -1,0 +1,53 @@
+package service
+
+import (
+    "context"
+
+    "api.lokio.dev/internal/db"
+    "api.lokio.dev/internal/dto"
+    repository "api.lokio.dev/internal/repository"
+    "api.lokio.dev/pkg/utils"
+)
+
+// <%= pascalCase(name) %>Service provides business logic for <%= pascalCase(name) %>.
+type <%= pascalCase(name) %>Service struct {
+    repo *repository.<%= pascalCase(name) %>Repository
+}
+
+func New<%= pascalCase(name) %>Service(repo *repository.<%= pascalCase(name) %>Repository) *<%= pascalCase(name) %>Service {
+    return &<%= pascalCase(name) %>Service{repo: repo}
+}
+
+func (s *<%= pascalCase(name) %>Service) FindAll(ctx context.Context) ([]dto.<%= pascalCase(name) %>ListResponse, error) {
+    items, err := s.repo.FindAll(ctx)
+    if err != nil {
+        return nil, err
+    }
+
+    res := make([]dto.<%= pascalCase(name) %>ListResponse, 0, len(items))
+    for _, item := range items {
+        res = append(res, dto.<%= pascalCase(name) %>ListResponse{
+            ID:        item.ID,
+            CreatedAt: item.CreatedAt.Format("2006-01-02"),
+            // TODO: map field lainnya
+        })
+    }
+    return res, nil
+}
+
+func (s *<%= pascalCase(name) %>Service) Create(
+    ctx context.Context,
+    userID string,
+    request dto.<%= pascalCase(name) %>CreateRequest,
+) (*dto.<%= pascalCase(name) %>DetailResponse, error) {
+    item, err := s.repo.Create(ctx, db.Create<%= pascalCase(name) %>Params{
+        ID: utils.NewULID(),
+        // TODO: map field lainnya dari request
+    })
+    if err != nil {
+        return nil, err
+    }
+    return &dto.<%= pascalCase(name) %>DetailResponse{
+        ID: item.ID,
+    }, nil
+}

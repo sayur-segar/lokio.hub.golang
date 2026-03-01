@@ -1,0 +1,12 @@
+<% /* Helper: snakeCase */ %>
+<% function snakeCase(s) { return s.replace(/([a-z0-9])([A-Z])/g, '$1_$2').replace(/[\s-]+/g, '_').toLowerCase(); } %>
+-- <%= pascalCase(name) %> table
+CREATE TABLE <%= snakeCase(name) %>s (
+    id VARCHAR(26) PRIMARY KEY,
+    -- TODO: tambahkan kolom lain di sini
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- Indexes (uncomment / tambahkan sesuai kebutuhan)
+-- CREATE INDEX idx_<%= snakeCase(name) %>s_created_at ON <%= snakeCase(name) %>s(created_at);

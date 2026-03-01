@@ -1,0 +1,34 @@
+package mapper
+
+import (
+    sqldb "api.lokio.dev/internal/db"
+    "api.lokio.dev/internal/dto"
+)
+
+// To<%= pascalCase(name) %>Response maps a sqlc model to a DTO response.
+func To<%= pascalCase(name) %>Response(m sqldb.<%= pascalCase(name) %>) dto.<%= pascalCase(name) %>Response {
+    return dto.<%= pascalCase(name) %>Response{
+        ID:        m.ID,
+        CreatedAt: m.CreatedAt.Format("2006-01-02"),
+        UpdatedAt: m.UpdatedAt.Format("2006-01-02"),
+        // TODO: map field lainnya
+    }
+}
+
+// To<%= pascalCase(name) %>ListResponse maps a sqlc model to a list DTO response.
+func To<%= pascalCase(name) %>ListResponse(m sqldb.<%= pascalCase(name) %>) dto.<%= pascalCase(name) %>ListResponse {
+    return dto.<%= pascalCase(name) %>ListResponse{
+        ID:        m.ID,
+        CreatedAt: m.CreatedAt.Format("2006-01-02"),
+        // TODO: map field lainnya
+    }
+}
+
+// To<%= pascalCase(name) %>ListResponses maps a slice of sqlc models to a slice of list DTOs.
+func To<%= pascalCase(name) %>ListResponses(items []sqldb.<%= pascalCase(name) %>) []dto.<%= pascalCase(name) %>ListResponse {
+    res := make([]dto.<%= pascalCase(name) %>ListResponse, 0, len(items))
+    for _, item := range items {
+        res = append(res, To<%= pascalCase(name) %>ListResponse(item))
+    }
+    return res
+}

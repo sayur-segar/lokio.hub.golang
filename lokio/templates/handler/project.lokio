@@ -1,0 +1,84 @@
+package handler
+
+import (
+    "api.lokio.dev/internal/dto"
+    "api.lokio.dev/internal/service"
+    "api.lokio.dev/pkg/logger"
+    "api.lokio.dev/pkg/middleware"
+    "api.lokio.dev/pkg/response"
+    "github.com/gofiber/fiber/v2"
+)
+
+// <%= pascalCase(name) %>Handler handles HTTP requests for <%= pascalCase(name) %>.
+type <%= pascalCase(name) %>Handler struct {
+    service *service.<%= pascalCase(name) %>Service
+}
+
+func New<%= pascalCase(name) %>Handler(svc *service.<%= pascalCase(name) %>Service) *<%= pascalCase(name) %>Handler {
+    return &<%= pascalCase(name) %>Handler{service: svc}
+}
+
+// List <%= pascalCase(name) %>
+// @Summary      List
+// @Description  Menampilkan daftar semua <%= name %> milik user login
+// @Tags         <%= pascalCase(name) %>
+// @Accept       json
+// @Produce      json
+// @Success      200  {object}  response.Response "OK"
+// @Failure      401  {object}  response.Response "Unauthorized"
+// @Failure      500  {object}  response.Response "Internal Server Error"
+// @Router       /api/<%= name %>s/list [post]
+func (h *<%= pascalCase(name) %>Handler) FindAll(c *fiber.Ctx) error {
+    userID := middleware.GetUserID(c)
+    if userID == "" {
+        return response.Unauthorized(c, "User ID not found in token")
+    }
+
+    logger.Info().
+        Str("layer", "handler").
+        Str("module", "<%= name %>").
+        Str("action", "find_all").
+        Str("user_id", userID).
+        Msg("Fetching <%= name %>s")
+
+    items, err := h.service.FindAll(c.Context())
+    if err != nil {
+        logger.Error().Err(err).Msg(err.Error())
+        return response.InternalError(c, "Failed to get <%= name %>s")
+    }
+    return response.OK(c, items)
+}
+
+// Create <%= pascalCase(name) %>
+// @Summary      Create <%= pascalCase(name) %>
+// @Description  Membuat <%= name %> baru
+// @Tags         <%= pascalCase(name) %>
+// @Accept       json
+// @Produce      json
+// @Param        body  body  dto.<%= pascalCase(name) %>CreateRequest  true  "Create <%= name %> request"
+// @Success      200  {object}  response.Response "OK"
+// @Failure      401  {object}  response.Response "Unauthorized"
+// @Failure      500  {object}  response.Response "Internal Server Error"
+// @Router       /api/<%= name %>s/create [post]
+func (h *<%= pascalCase(name) %>Handler) Create(c *fiber.Ctx) error {
+    userID := middleware.GetUserID(c)
+    if userID == "" {
+        return response.Unauthorized(c, "User ID not found in token")
+    }
+
+    request := dto.<%= pascalCase(name) %>CreateRequest{}
+    if err := c.BodyParser(&request); err != nil {
+        return response.BadRequest(c, "Invalid request body")
+    }
+
+    if errs := request.Validate(); len(errs) > 0 {
+        return response.ValidationError(c, errs)
+    }
+
+    item, err := h.service.Create(c.Context(), userID, request)
+    if err != nil {
+        logger.Error().Err(err).Msg("Failed to create <%= name %>")
+        return response.InternalError(c, "Failed to create <%= name %>")
+    }
+    return response.OK(c, item)
+}

@@ -1,0 +1,83 @@
+templates:
+  - name: Project Api
+    description: Generate new project api
+    parameters:
+      - name: name
+        type: string
+        required: true
+        prompt: Apa nama project yang ingin kamu buat? [user, event, etc...]
+    files:
+      - path: dto/project.lokio
+        output: internal/dto/<%= fileNameCase(name) %>.dto.go
+      - path: repository/project.lokio
+        output: internal/repository/<%= fileNameCase(name) %>.repository.go
+      - path: service/project.lokio
+        output: internal/service/<%= fileNameCase(name) %>.service.go
+      - path: handler/project.lokio
+        output: internal/handler/<%= fileNameCase(name) %>.handler.go
+
+  - name: Database Schema
+    description: Generate standalone SQL schema
+    parameters:
+      - name: name
+        type: string
+        required: true
+        prompt: Nama schema/table yang ingin kamu buat? [user, event, etc...]
+    files:
+      - path: schema/project.lokio
+        output: sql/schema/<%= fileNameCase(name) %>.sql
+
+  - name: Database Queries
+    description: Generate standalone SQL queries (sqlc)
+    parameters:
+      - name: name
+        type: string
+        required: true
+        prompt: Nama resource untuk queries? [user, event, etc...]
+    files:
+      - path: queries/project.lokio
+        output: sql/queries/<%= fileNameCase(name) %>/<%= fileNameCase(name) %>.sql
+
+  - name: Mapper
+    description: Generate mapper (DB <-> DTO)
+    parameters:
+      - name: name
+        type: string
+        required: true
+        prompt: Nama resource untuk mapper? [user, event, etc...]
+    files:
+      - path: mapper/project.lokio
+        output: internal/mapper/<%= fileNameCase(name) %>_mapper.go
+
+  - name: Routes
+    description: Generate sub-routes Fiber untuk resource baru
+    parameters:
+      - name: name
+        type: string
+        required: true
+        prompt: Nama resource untuk routes? [user, event, etc...]
+    files:
+      - path: router/project.lokio
+        output: app/routes/sub/<%= fileNameCase(name) %>_r.go
+
+  - name: Service Test
+    description: Generate basic unit test skeleton untuk service
+    parameters:
+      - name: name
+        type: string
+        required: true
+        prompt: Nama service yang ingin kamu buat test-nya? [user, event, etc...]
+    files:
+      - path: test_service/project.lokio
+        output: internal/service/<%= fileNameCase(name) %>_test.go
+
+  - name: Domain Errors
+    description: Generate basic domain error variables
+    parameters:
+      - name: name
+        type: string
+        required: true
+        prompt: Nama domain untuk errors? [user, event, etc...]
+    files:
+      - path: errors/project.lokio
+        output: internal/errors/<%= fileNameCase(name) %>_errors.go
